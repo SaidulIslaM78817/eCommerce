@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #10B981; color: white; padding: 20px; text-align: center; }
+        .content { padding: 20px; background: #f9f9f9; }
+        .footer { text-align: center; padding: 20px; font-size: 12px; color: #666; }
+        .order-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .order-table th, .order-table td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        .order-table th { background: #f5f5f5; }
+        .total-row { font-weight: bold; background: #f0f9ff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Order Confirmation</h1>
+            <p>Thank you for your purchase!</p>
+        </div>
+        <div class="content">
+            <h2>Hello {{customerName}},</h2>
+            <p>Your order has been confirmed and is being processed. Here are your order details:</p>
+            
+            <h3>Order #{{orderNumber}}</h3>
+            <p><strong>Order Date:</strong> {{orderDate}}</p>
+            <p><strong>Status:</strong> {{orderStatus}}</p>
+
+            <h4>Order Items:</h4>
+            <table class="order-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each items}}
+                    <tr>
+                        <td>{{this.name}}</td>
+                        <td>{{this.quantity}}</td>
+                        <td>${{this.price}}</td>
+                        <td>${{this.total}}</td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+                <tfoot>
+                    <tr class="total-row">
+                        <td colspan="3" style="text-align: right;">Total:</td>
+                        <td>${{orderTotal}}</td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <h4>Shipping Address:</h4>
+            <p>{{shippingAddress}}</p>
+
+            <h4>Billing Address:</h4>
+            <p>{{billingAddress}}</p>
+
+            <p>We'll send you another email when your order ships. You can track your order status anytime in your account.</p>
+            
+            <p>Thank you for shopping with us!<br>The Store Team</p>
+        </div>
+        <div class="footer">
+            <p>&copy; {{currentYear}} Our Store. All rights reserved.</p>
+            <p>If you have any questions about your order, please contact our support team.</p>
+        </div>
+    </div>
+</body>
+</html>
